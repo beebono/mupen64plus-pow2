@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 445 | Fast path |
+| 90 % or more | 449 | Fast path |
 | Between 50 % and 90 % | 12 | [Partly on the fallback](#partly-on-the-fallback) |
-| 50 % or less | 24 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 50 % or less | 20 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -40,7 +40,6 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 | F3DEX.Rej fifo 2.07 | Super Bowling | Not covered |
 | F3DEX fifo 2.08 variant | Cruis'n Exotica | A build that differs from the registered 2.08 |
 | F3DAM fifo 2.05 | Hey You, Pikachu! (50 % native), Pikachuu Genki de Chuu (50 % native) | A variant of F3DEX 2.05 with its own vertex code, not covered; the games' other ucode (L3DEX) is native |
-| ZSortp 0.33 | Mia Hamm Soccer 64, Michael Owen's WLS 2000, RTL World League Soccer 2000, Telefoot Soccer 2000 | A separate ucode family, not started |
 | T3DUX 0.83 / 0.85 | Last Legion UX, Toukon Road: Brave Spirits (50 % native), Toukon Road 2 (50 % native) | A separate ucode family, not started |
 | Custom, no version banner | Star Wars: Rogue Squadron, Star Wars Episode I: Battle for Naboo, World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Saikyou Habu Shougi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
 
@@ -79,4 +78,4 @@ These games run their main ucode natively and lose some tasks to the fallback.
 
 Each row of the first table is one piece of work in arMLEt (`ext/mupen64plus-rsp-armlet`). Its `docs/` describe the families
 (`ucode-*.md`), how a build is derived from a registered one (`ucode-derive.md`) and how a new build is proven identical to the JIT
-(`testing.md`). The rows with the most games behind a single build are ZSortp and T3DUX.
+(`testing.md`). The row with the most games behind a single build is T3DUX.
