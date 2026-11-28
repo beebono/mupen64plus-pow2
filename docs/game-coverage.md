@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-28 (arMLEt `25916ce`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-28 (arMLEt `3da38b0`).
 
 ## What This Measures
 
@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 422 | Fast path |
-| Between 50 % and 90 % | 21 | [Partly on the fallback](#partly-on-the-fallback) |
-| 50 % or less | 38 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 90 % or more | 435 | Fast path |
+| Between 50 % and 90 % | 13 | [Partly on the fallback](#partly-on-the-fallback) |
+| 50 % or less | 33 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -37,13 +37,10 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 | F3DTEX/A 1.23 | 64 de Hakken!! Tamagotchi | Not covered |
 | S2DEX 1.05 | Susume! Taisen Puzzle Dama | Not covered |
 | F3DEX 1.23 | Space Station Silicon Valley (30 % native) | Switches to a ucode of another family in the middle of a frame |
-| F3DEX.NoN fifo 2.03 | Starshot: Space Circus Fever | The derived build fails its check |
-| F3DEX fifo 2.04 / 2.07 | NASCAR 2000 (14 % native), NASCAR 99 (35 % native) | Loads a second ucode that is not covered |
-| F3DEX.NoN fifo 2.05 | Carmageddon 64, Extreme-G XG2 | A build is derived and passes every check, but latches only after several minutes of play; XG2 then still sends most tasks to the fallback |
-| F3DEX.NoN fifo 2.06 | Rally '99, Rally Challenge 2000 | Loads a second ucode that is not covered |
+| F3DEX fifo 2.04 / 2.07 | NASCAR 2000 (14 % native), NASCAR 99 (35 % native) | Loads the line ucode L3DEX 2.x, which is not covered |
 | F3DEX.Rej fifo 2.07 | Super Bowling | Not covered |
 | F3DEX fifo 2.08 variant | Cruis'n Exotica | A build that differs from the registered 2.08 |
-| F3DEX fifo 2.08 | Battlezone: Rise of the Black Dogs, Bass Rush, Bomberman 64: The Second Attack (15 % native), Baku Bomberman 2 (34 % native) | The main ucode is native, but the game loads a second one that is not covered |
+| F3DEX fifo 2.08 | Battlezone: Rise of the Black Dogs, Bass Rush, Bomberman 64: The Second Attack (15 % native), Baku Bomberman 2 (34 % native) | The main ucode is native, but the game loads the line ucode L3DEX 2.08 |
 | L3DEX fifo 2.05 / 2.08 | Hey You, Pikachu!, Pikachuu Genki de Chuu, WinBack / Operation WinBack (50 % native) | The line-drawing ucode of the 2.x series |
 | ZSortp 0.33 | Mia Hamm Soccer 64, Michael Owen's WLS 2000, RTL World League Soccer 2000, Telefoot Soccer 2000 | A separate ucode family, not started |
 | T3DUX 0.83 / 0.85 | Last Legion UX, Toukon Road: Brave Spirits (50 % native), Toukon Road 2 (50 % native) | A separate ucode family, not started |
@@ -62,19 +59,11 @@ These games run their main ucode natively and lose some tasks to the fallback.
 | Indiana Jones and the Infernal Machine | 56 % | Custom | A textured-triangle mode the hand-written build does not handle |
 | Dark Rift | 59 % | Custom | The game's second ucode, a studio's own |
 | Space Dynamites | 60 % | Custom | Same as Dark Rift |
-| V-Rally Edition 99 | 61 % | S2DEX fifo 2.05 | A 2D command the build declines |
-| Doraemon 2: Nobita to Hikari no Shinden | 62 % | F3DEX fifo 2.05 | Loads a 2D ucode whose sprite commands are declined |
 | WWF Attitude | 64 % | F3DEX.Rej fifo 2.08 | Not covered |
-| NFL Quarterback Club 2000 | 65 % | F3DEX.NoN fifo 2.05 | Derived build; commands it has not yet been checked on go to the fallback |
-| Nushi Zuri 64: Shiokaze ni Notte | 65 % | S2DEX fifo 2.08 | A 2D command the build declines |
 | Jikkyou J.League Perfect Striker | 67 % | F3DLP.Rej 0.96 | The game's second ucode, an early build of the Rej line |
 | City-Tour GP | 67 % | S2DEX 1.03 | Not covered |
-| Doubutsu no Mori | 71 % | F3DZEX.NoN fifo 2.08J | Display lists placed inside the output buffer are declined |
-| Big Mountain 2000 | 72 % | F3DEX.NoN fifo 2.06 | Derived build; commands it has not yet been checked on go to the fallback |
-| Snow Speeder | 73 % | F3DEX.NoN fifo 2.06 | Same as Big Mountain 2000 |
 | ECW Hardcore Revolution | 74 % | F3DEX.Rej fifo 2.08 | Not covered |
-| Polaris SnoCross | 74 % | F3DEX.NoN fifo 2.07 | Loads a second ucode that is not covered |
-| NFL QB Club 2001 | 77 % | F3DEX.NoN fifo 2.05 | Same as NFL Quarterback Club 2000 |
+| Polaris SnoCross | 74 % | F3DEX.NoN fifo 2.07 | Loads the line ucode L3DEX 2.07, which is not covered |
 | Flying Dragon | 77 % | L3DEX 1.23 | One build of the 1.x line ucode not registered |
 | Blast Corps / Blastdozer | 85 % | F3D 2.0D variant | Not covered; mostly menus and the level select |
 
