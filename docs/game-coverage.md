@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-27 (arMLEt `ed931b4`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-28 (arMLEt `25916ce`).
 
 ## What This Measures
 
@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 406 | Fast path |
-| Between 50 % and 90 % | 18 | [Partly on the fallback](#partly-on-the-fallback) |
-| 50 % or less | 57 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 90 % or more | 422 | Fast path |
+| Between 50 % and 90 % | 21 | [Partly on the fallback](#partly-on-the-fallback) |
+| 50 % or less | 38 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -34,13 +34,6 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 
 | Ucode | Games | What is missing |
 |---|---|---|
-| F3D 2.0D variants | Killer Instinct Gold, Mortal Kombat Trilogy, J.League Live 64, Yuke Yuke!! Trouble Makers (the Japanese Mischief Makers; the other regions are native), Dark Rift, Space Dynamites, Power League 64 | Three builds close to the registered F3D ones, not yet written up as build records |
-| F3D 2.0D | Wave Race 64 (Europe; the USA version is native) | Has a build, but nearly every task is declined at the start of its command loop |
-| F3D 2.0G | AeroFighters Assault, Sonic Wings Assault | A close relative of the registered 2.0G builds |
-| F3DEX 0.96 / 1.00 | F1 Pole Position 64, Jikkyou J.League Perfect Striker, Jikkyou Powerful Pro Yakyuu 4 | An early F3DEX build |
-| F3DLX.NoN 1.00 | Extreme-G | An early F3DEX build |
-| F3DEX 1.21 variant | Chameleon Twist, Mace: The Dark Age, Wayne Gretzky's 3D Hockey, Human Grand Prix: The New Generation | A build that differs from the registered 1.21 |
-| F3DEX.NoN 1.21 | Star Fox 64 (Japan; the other regions use 1.22 and are native) | A build that differs from the registered ones |
 | F3DTEX/A 1.23 | 64 de Hakken!! Tamagotchi | Not covered |
 | S2DEX 1.05 | Susume! Taisen Puzzle Dama | Not covered |
 | F3DEX 1.23 | Space Station Silicon Valley (30 % native) | Switches to a ucode of another family in the middle of a frame |
@@ -67,11 +60,14 @@ These games run their main ucode natively and lose some tasks to the fallback.
 | Doraemon: Nobita to 3tsu no Seireiseki | 54 % | F3D 2.0D variant | A triangle form the build declines |
 | GT 64: Championship Edition | 55 % | S2DEX 1.03 | Not covered |
 | Indiana Jones and the Infernal Machine | 56 % | Custom | A textured-triangle mode the hand-written build does not handle |
+| Dark Rift | 59 % | Custom | The game's second ucode, a studio's own |
+| Space Dynamites | 60 % | Custom | Same as Dark Rift |
 | V-Rally Edition 99 | 61 % | S2DEX fifo 2.05 | A 2D command the build declines |
 | Doraemon 2: Nobita to Hikari no Shinden | 62 % | F3DEX fifo 2.05 | Loads a 2D ucode whose sprite commands are declined |
 | WWF Attitude | 64 % | F3DEX.Rej fifo 2.08 | Not covered |
 | NFL Quarterback Club 2000 | 65 % | F3DEX.NoN fifo 2.05 | Derived build; commands it has not yet been checked on go to the fallback |
 | Nushi Zuri 64: Shiokaze ni Notte | 65 % | S2DEX fifo 2.08 | A 2D command the build declines |
+| Jikkyou J.League Perfect Striker | 67 % | F3DLP.Rej 0.96 | The game's second ucode, an early build of the Rej line |
 | City-Tour GP | 67 % | S2DEX 1.03 | Not covered |
 | Doubutsu no Mori | 71 % | F3DZEX.NoN fifo 2.08J | Display lists placed inside the output buffer are declined |
 | Big Mountain 2000 | 72 % | F3DEX.NoN fifo 2.06 | Derived build; commands it has not yet been checked on go to the fallback |
@@ -97,5 +93,5 @@ These games run their main ucode natively and lose some tasks to the fallback.
 
 Each row of the first table is one piece of work in arMLEt (`ext/mupen64plus-rsp-armlet`). Its `docs/` describe the families
 (`ucode-*.md`), how a build is derived from a registered one (`ucode-derive.md`) and how a new build is proven identical to the JIT
-(`testing.md`). The rows with the most games behind a single build are the F3D 2.0D variants, the F3DEX 1.21 variant, ZSortp and the
-2.x line ucode.
+(`testing.md`). The rows with the most games behind a single build are ZSortp, the 2.x line ucode and the second ucode that the
+F3DEX fifo 2.08 games load.
