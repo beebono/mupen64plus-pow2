@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-28 (arMLEt `3da38b0`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-28 (arMLEt `00c8a88`).
 
 ## What This Measures
 
@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 435 | Fast path |
-| Between 50 % and 90 % | 13 | [Partly on the fallback](#partly-on-the-fallback) |
-| 50 % or less | 33 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 90 % or more | 445 | Fast path |
+| Between 50 % and 90 % | 12 | [Partly on the fallback](#partly-on-the-fallback) |
+| 50 % or less | 24 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -37,16 +37,14 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 | F3DTEX/A 1.23 | 64 de Hakken!! Tamagotchi | Not covered |
 | S2DEX 1.05 | Susume! Taisen Puzzle Dama | Not covered |
 | F3DEX 1.23 | Space Station Silicon Valley (30 % native) | Switches to a ucode of another family in the middle of a frame |
-| F3DEX fifo 2.04 / 2.07 | NASCAR 2000 (14 % native), NASCAR 99 (35 % native) | Loads the line ucode L3DEX 2.x, which is not covered |
 | F3DEX.Rej fifo 2.07 | Super Bowling | Not covered |
 | F3DEX fifo 2.08 variant | Cruis'n Exotica | A build that differs from the registered 2.08 |
-| F3DEX fifo 2.08 | Battlezone: Rise of the Black Dogs, Bass Rush, Bomberman 64: The Second Attack (15 % native), Baku Bomberman 2 (34 % native) | The main ucode is native, but the game loads the line ucode L3DEX 2.08 |
-| L3DEX fifo 2.05 / 2.08 | Hey You, Pikachu!, Pikachuu Genki de Chuu, WinBack / Operation WinBack (50 % native) | The line-drawing ucode of the 2.x series |
+| F3DAM fifo 2.05 | Hey You, Pikachu! (50 % native), Pikachuu Genki de Chuu (50 % native) | A variant of F3DEX 2.05 with its own vertex code, not covered; the games' other ucode (L3DEX) is native |
 | ZSortp 0.33 | Mia Hamm Soccer 64, Michael Owen's WLS 2000, RTL World League Soccer 2000, Telefoot Soccer 2000 | A separate ucode family, not started |
 | T3DUX 0.83 / 0.85 | Last Legion UX, Toukon Road: Brave Spirits (50 % native), Toukon Road 2 (50 % native) | A separate ucode family, not started |
 | Custom, no version banner | Star Wars: Rogue Squadron, Star Wars Episode I: Battle for Naboo, World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Saikyou Habu Shougi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
 
-Rogue Squadron and WinBack count once per regional title in the summary (two and three titles).
+Rogue Squadron counts once per regional title in the summary (two titles).
 
 ## Partly On The Fallback
 
@@ -63,7 +61,6 @@ These games run their main ucode natively and lose some tasks to the fallback.
 | Jikkyou J.League Perfect Striker | 67 % | F3DLP.Rej 0.96 | The game's second ucode, an early build of the Rej line |
 | City-Tour GP | 67 % | S2DEX 1.03 | Not covered |
 | ECW Hardcore Revolution | 74 % | F3DEX.Rej fifo 2.08 | Not covered |
-| Polaris SnoCross | 74 % | F3DEX.NoN fifo 2.07 | Loads the line ucode L3DEX 2.07, which is not covered |
 | Flying Dragon | 77 % | L3DEX 1.23 | One build of the 1.x line ucode not registered |
 | Blast Corps / Blastdozer | 85 % | F3D 2.0D variant | Not covered; mostly menus and the level select |
 
@@ -82,5 +79,4 @@ These games run their main ucode natively and lose some tasks to the fallback.
 
 Each row of the first table is one piece of work in arMLEt (`ext/mupen64plus-rsp-armlet`). Its `docs/` describe the families
 (`ucode-*.md`), how a build is derived from a registered one (`ucode-derive.md`) and how a new build is proven identical to the JIT
-(`testing.md`). The rows with the most games behind a single build are ZSortp, the 2.x line ucode and the second ucode that the
-F3DEX fifo 2.08 games load.
+(`testing.md`). The rows with the most games behind a single build are ZSortp and T3DUX.
