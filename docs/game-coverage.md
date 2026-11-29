@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-28 (arMLEt `8c97074`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `bebd303`).
 
 ## What This Measures
 
@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 459 | Fast path |
+| 90 % or more | 461 | Fast path |
 | Between 50 % and 90 % | 8 | [Partly on the fallback](#partly-on-the-fallback) |
-| 50 % or less | 14 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 50 % or less | 12 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -36,7 +36,6 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 |---|---|---|
 | F3DEX 1.23 | Space Station Silicon Valley (30 % native) | Switches to a ucode of another family in the middle of a frame |
 | F3DEX fifo 2.08 variant | Cruis'n Exotica | A build that differs from the registered 2.08 |
-| F3DAM fifo 2.05 | Hey You, Pikachu! (50 % native), Pikachuu Genki de Chuu (50 % native) | A variant of F3DEX 2.05 with its own vertex code, not covered; the games' other ucode (L3DEX) is native |
 | Custom, no version banner | Star Wars: Rogue Squadron, Star Wars Episode I: Battle for Naboo, World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Saikyou Habu Shougi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
 
 Rogue Squadron counts once per regional title in the summary (two titles).
