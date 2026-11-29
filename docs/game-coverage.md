@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `deda014`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `f054325`).
 
 ## What This Measures
 
@@ -24,8 +24,8 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 463 | Fast path |
-| Between 50 % and 90 % | 7 | [Partly on the fallback](#partly-on-the-fallback) |
+| 90 % or more | 464 | Fast path |
+| Between 50 % and 90 % | 6 | [Partly on the fallback](#partly-on-the-fallback) |
 | 50 % or less | 11 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
@@ -46,7 +46,6 @@ These games run their main ucode natively and lose some tasks to the fallback.
 
 | Game | Native | Ucode behind the rest | Why |
 |---|---|---|---|
-| Doraemon: Nobita to 3tsu no Seireiseki | 54 % | F3D 2.0D | Triangles that use the slot next to an odd-sized vertex load, which the build declines |
 | GT 64: Championship Edition | 55 % | S2DEX 1.03 | Not covered |
 | Indiana Jones and the Infernal Machine | 56 % | Custom | A textured-triangle mode the hand-written build does not handle |
 | Jikkyou J.League Perfect Striker | 67 % | F3DLP.Rej 0.96 | The game's second ucode, an early build of the Rej line |
