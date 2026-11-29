@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `bebd303`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `deda014`).
 
 ## What This Measures
 
@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 461 | Fast path |
-| Between 50 % and 90 % | 8 | [Partly on the fallback](#partly-on-the-fallback) |
-| 50 % or less | 12 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 90 % or more | 463 | Fast path |
+| Between 50 % and 90 % | 7 | [Partly on the fallback](#partly-on-the-fallback) |
+| 50 % or less | 11 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -36,7 +36,7 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 |---|---|---|
 | F3DEX 1.23 | Space Station Silicon Valley (30 % native) | Switches to a ucode of another family in the middle of a frame |
 | F3DEX fifo 2.08 variant | Cruis'n Exotica | A build that differs from the registered 2.08 |
-| Custom, no version banner | Star Wars: Rogue Squadron, Star Wars Episode I: Battle for Naboo, World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Saikyou Habu Shougi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
+| Custom, no version banner | Star Wars: Rogue Squadron, Star Wars Episode I: Battle for Naboo, World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
 
 Rogue Squadron counts once per regional title in the summary (two titles).
 
@@ -46,13 +46,14 @@ These games run their main ucode natively and lose some tasks to the fallback.
 
 | Game | Native | Ucode behind the rest | Why |
 |---|---|---|---|
-| Doraemon: Nobita to 3tsu no Seireiseki | 54 % | F3D 2.0D variant | A triangle form the build declines |
+| Doraemon: Nobita to 3tsu no Seireiseki | 54 % | F3D 2.0D | Triangles that use the slot next to an odd-sized vertex load, which the build declines |
 | GT 64: Championship Edition | 55 % | S2DEX 1.03 | Not covered |
 | Indiana Jones and the Infernal Machine | 56 % | Custom | A textured-triangle mode the hand-written build does not handle |
 | Jikkyou J.League Perfect Striker | 67 % | F3DLP.Rej 0.96 | The game's second ucode, an early build of the Rej line |
 | City-Tour GP | 67 % | S2DEX 1.03 | Not covered |
-| Flying Dragon | 77 % | L3DEX 1.23 | One build of the 1.x line ucode not registered |
 | Blast Corps / Blastdozer | 85 % | F3D 2.0D variant | Not covered; mostly menus and the level select |
+
+Blast Corps and Blastdozer count as two titles in the summary.
 
 ## How It Was Measured
 
