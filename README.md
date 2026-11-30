@@ -16,8 +16,9 @@ are ignored with a warning. SDL2 stays dynamic (the device's own). Generic armv8
   worker threads, no GPU rendering path. Frames finish behind the game instead of at the full sync; per-game speed / accuracy toggles
   (mip-mapping off among them), widescreen, smoothing, frame skip.
 - **RSP (arMLEt)**: `mupen64plus-rsp-armlet`, rsp-hle's audio / JPEG / video HLE and native C / NEON graphics for the known ucodes: F3D
-  (with Sprite2D), F3DEX 1.x (with the Rej and L3DEX builds), F3DEX2 and its dialects, S2DEX 1.x / 2.x, and the Rare and Indiana Jones
-  ones. An unknown ucode is derived from a known one, checked against the JIT on the game's own tasks and then switched on. parallel-rsp's
+  (with Sprite2D), F3DEX 1.x (with the Rej and L3DEX builds), F3DEX2 and its dialects, S2DEX 1.x / 2.x, and the studios' own ones: Rare
+  (Diddy Kong Racing, Jet Force Gemini), Factor 5 (Rogue Squadron, Indiana Jones, Battle for Naboo), ZSortp, T3DUX and Boss Game Studios
+  (World Driver Championship, Stunt Racer 64, whose ucode also mixes the audio). An unknown ucode is derived from a known one, checked against the JIT on the game's own tasks and then switched on. parallel-rsp's
   Lightning JIT is the reference and the fallback for everything else. Games still mostly on the fallback:
   [docs/game-coverage.md](docs/game-coverage.md).
 - **Audio (altru)**: `mupen64plus-audio-altru`, audio-sdl fork: dynamic rate control instead of pause / delay sync, time-stretch
@@ -33,7 +34,7 @@ Each component's own README and `docs/` have the details.
 |---|---|
 | `ext/` | the six components as submodules (`devel` branches) |
 | `docs/` | `core.md` (the core fork's options and changes), `game-coverage.md` (games on the fast graphics path, and those not yet) |
-| `bundle/` | `build-bundle.sh`, `gen-rename.py`, `check-clashes.py`, generated rename headers and export lists, `stdcxx_compat.cpp` |
+| `bundle/` | `build-bundle.sh`, `gen-rename.py`, `check-clashes.py`, generated rename headers and export lists (`rename-*.h`, `extra-*.txt`, `core_api.*`), `stdcxx_compat.cpp`, `device/` (on-device session scripts) |
 | `LICENSES/`, `NOTICE` | licence texts and the per-component table |
 
 ## How It Is Linked
