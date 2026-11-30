@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 475 | Fast path |
+| 90 % or more | 477 | Fast path |
 | Between 50 % and 90 % | 0 | |
-| 50 % or less | 6 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 50 % or less | 4 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -34,11 +34,13 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 
 | Ucode | Games | What is missing |
 |---|---|---|
-| Custom, no version banner | World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
+| Custom, no version banner | Morita Shougi 64, Pachinko 365 Nichi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
 
 Space Station Silicon Valley, which switches to a second ucode in the middle of every frame, and Cruis'n Exotica, whose F3DEX 2.08 has a command of its own, moved to the fast path after the sweep (each rechecked on its own, all tasks native).
 
 Star Wars: Rogue Squadron (two regional titles) has a native path of its own since the sweep: every task of the title, the intro and the hangar runs natively, with the fallback's pictures and about a sixth less RSP time on an RK3566 handheld. It is not bit-exact and has not been checked in a mission yet.
+
+World Driver Championship and Stunt Racer 64 (Boss Game Studios' ucode, which also decodes and mixes the games' audio) have a native path of their own since the sweep: every task runs natively, the audio comes out bit for bit as on the fallback and the pictures match it to texel-edge noise. On an RK3566 handheld the RSP time is a quarter (World Driver Championship, menus and a race) to a third (Stunt Racer 64, menus) lower. The triangles are not bit-exact, and Stunt Racer 64 has not been checked in a race yet.
 
 Star Wars Episode I: Battle for Naboo shares its ucode with Indiana Jones and runs 97 % of its tasks natively (rechecked on its own). Parts of its terrain and particle code still run slowly, so a few frames cost more than on the fallback. Both games use a triangle path that is slightly inexact (texture fractions) because the exact one was slower than the fallback on the handhelds.
 
