@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `53dcafd`; Space Station Silicon Valley, Cruis'n Exotica and Battle for Naboo rechecked with `c682f3a`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `53dcafd`; Space Station Silicon Valley, Cruis'n Exotica, Battle for Naboo and Rogue Squadron rechecked with `3a50e20`).
 
 ## What This Measures
 
@@ -24,9 +24,9 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 473 | Fast path |
+| 90 % or more | 475 | Fast path |
 | Between 50 % and 90 % | 0 | |
-| 50 % or less | 8 | [Mostly on the fallback](#mostly-on-the-fallback) |
+| 50 % or less | 6 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
 
@@ -34,13 +34,13 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 
 | Ucode | Games | What is missing |
 |---|---|---|
-| Custom, no version banner | Star Wars: Rogue Squadron, World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
-
-Rogue Squadron counts once per regional title in the summary (two titles).
+| Custom, no version banner | World Driver Championship, Stunt Racer 64, Morita Shougi 64, Pachinko 365 Nichi, Tetris 64, Eikou no Saint Andrews | The studio's own ucode; each needs a hand-written implementation |
 
 Space Station Silicon Valley, which switches to a second ucode in the middle of every frame, and Cruis'n Exotica, whose F3DEX 2.08 has a command of its own, moved to the fast path after the sweep (each rechecked on its own, all tasks native).
 
-Star Wars Episode I: Battle for Naboo shares its ucode with Indiana Jones and runs 97 % of its tasks natively (rechecked on its own). Parts of its terrain and particle code still run slowly, so a few frames cost more than on the fallback.
+Star Wars: Rogue Squadron (two regional titles) has a native path of its own since the sweep: every task of the title, the intro and the hangar runs natively, with the fallback's pictures and about a sixth less RSP time on an RK3566 handheld. It is not bit-exact and has not been checked in a mission yet.
+
+Star Wars Episode I: Battle for Naboo shares its ucode with Indiana Jones and runs 97 % of its tasks natively (rechecked on its own). Parts of its terrain and particle code still run slowly, so a few frames cost more than on the fallback. Both games use a triangle path that is slightly inexact (texture fractions) because the exact one was slower than the fallback on the handhelds.
 
 Indiana Jones and the Infernal Machine is on the fast path in the measured minute (96 % of its tasks). A later scene uses a lighting routine that is not implemented yet, and runs mostly on the fallback.
 
