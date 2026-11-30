@@ -32,6 +32,8 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 No title is left here: every game of the sweep has a native path for its graphics ucode now.
 
+A sweep of all 484 titles on 2026-11-30 (30 s from boot each) found 97.7 % of all graphics tasks on the fast path. About twenty titles ran a ucode that arMLEt had to learn from the game itself and check against the fallback before switching it on, so their first launch ran partly on the fallback (NBA Showtime, NBA Courtside 2, Star Wars: Shadows of the Empire, Fighter Destiny 2 and Command & Conquer among them). Those ucodes are built in since the sweep: all 24 titles concerned run on the fast path from the first launch, every task but the first.
+
 Space Station Silicon Valley, which switches to a second ucode in the middle of every frame, and Cruis'n Exotica, whose F3DEX 2.08 has a command of its own, moved to the fast path after the sweep (each rechecked on its own, all tasks native).
 
 Star Wars: Rogue Squadron (two regional titles) has a native path of its own since the sweep: every task of the title, the intro and the hangar runs natively, with the fallback's pictures and about a sixth less RSP time on an RK3566 handheld. It is not bit-exact and has not been checked in a mission yet.
