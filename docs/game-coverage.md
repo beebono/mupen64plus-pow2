@@ -1,6 +1,6 @@
 # Game Coverage
 
-Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `c94b6e7`).
+Which games get the fast graphics path, and which still fall back to the slow one. Last measured 2026-11-29 (arMLEt `53dcafd`).
 
 ## What This Measures
 
@@ -24,8 +24,8 @@ file. A game that depends on a latch runs on the fallback for its first minute o
 
 | Share of graphics tasks run natively | Titles | |
 |---|---|---|
-| 90 % or more | 469 | Fast path |
-| Between 50 % and 90 % | 1 | [Partly on the fallback](#partly-on-the-fallback) |
+| 90 % or more | 470 | Fast path |
+| Between 50 % and 90 % | 0 | |
 | 50 % or less | 11 | [Mostly on the fallback](#mostly-on-the-fallback) |
 
 ## Mostly On The Fallback
@@ -40,13 +40,7 @@ Do not expect the best performance in these games yet. Unless a figure is given,
 
 Rogue Squadron counts once per regional title in the summary (two titles).
 
-## Partly On The Fallback
-
-This game runs its main ucode natively and loses some tasks to the fallback.
-
-| Game | Native | Ucode behind the rest | Why |
-|---|---|---|---|
-| Indiana Jones and the Infernal Machine | 56 % | Custom | A textured-triangle mode the hand-written build does not handle |
+Indiana Jones and the Infernal Machine is on the fast path in the measured minute (96 % of its tasks). A later scene uses a lighting routine that is not implemented yet, and runs mostly on the fallback.
 
 ## How It Was Measured
 
