@@ -74,5 +74,6 @@ bundle/build-bundle.sh rg35xxsp                # (RG35_TOOLCHAIN overrides ../re
 
 ## Licence
 
-GPL-3.0-or-later as a whole (foir and the arMLEt/Lightning combination are GPL-3 / LGPL-3, the rest is GPL-2.0-or-later). Per-component table in
+GPL version 3 as a whole (foir and the arMLEt/Lightning combination are GPL-3 / LGPL-3, suxty's VRU word labels GPL-3.0-only, the rest
+GPL-2.0-or-later). Per-component table in
 [NOTICE](NOTICE), texts in [LICENSES/](LICENSES).
