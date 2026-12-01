@@ -60,3 +60,16 @@ for the RDP's drawing time. The Rare games are unaffected (their watchdog is on 
 - **`FullSyncDelivered`**: an optional video-plugin entry point, called before a DP interrupt is delivered and before a savestate.
   foir uses it to finish a frame behind the game (`DeferredDrain`) instead of at the full sync.
 - **`RdpSyncClocks`**: the optional video-plugin export read for the estimated delay above.
+
+## Netplay ([netplay.md](netplay.md))
+
+- **Settings exchange** (version `0x504F0001`, 88 bytes): player 1's `RspResumeDelay`, `RspGfxTaskDelay`, `RdpFullSyncDelay` and
+  `RdpClockScale` go with upstream's six. So do its clock (the RTC base), the ROM's MD5 and a build id, which the others check before the game
+  starts.
+- **Fixed delay.** The adaptive DP delay is off during netplay: it follows each player's own wall clock. The minimums are the values.
+- **RTC.** The cart, Transfer Pak and 64DD RTC run from player 1's clock plus emulated time.
+- **Reset** is refused during netplay, like save states and pause.
+- **`M64CORE_NETPLAY_ACTIVE`** (query only) tells the plugins to pin their emulation-visible options.
+- **Missing inputs** are waited for on the emulation thread (socket poll), not with a thread per missing event.
+- **Sockets.** Netplay uses POSIX sockets, not SDL2_net (Windows or `NETPLAY_SDL_NET=1` keep SDL_net).
+

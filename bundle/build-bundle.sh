@@ -7,6 +7,7 @@
 #                 SDL2, zlib and libpng are linked dynamically from the sysroot (distribution builds, e.g. ROCKNIX)
 #        POW2_NO_LTO=1 to build without LTO
 #        POW2_SHARED_STDCXX=1 to link libstdc++ dynamically (toolchains without libstdc++.a, e.g. ROCKNIX)
+#        NETPLAY_BUILD_ID_FORCE=<id> to give builds of different targets the same netplay build id (cross-target tests; docs/netplay.md)
 #        WORK (default <pow2>/work/<target>), SKIP_LINK=1 to stop after the archives, RELINK=1 to redo only the final link (and the copy)
 # aarch64: Ubuntu cross gcc/g++ (rgdsplus, glibc 2.44).  rg35xxsp: resources/toolchains/rg35xxsp (glibc 2.31 floor): C with the host GCC 13 (LTO),
 # arMLEt's C++ (parallel-rsp) with the host g++-12 and NO LTO (GCC 12 and 13 LTO bytecode do not mix), libstdc++/libgcc static from the sysroot (GCC 10).
@@ -59,12 +60,21 @@ mkdir -p "$W/mupen64plus-pow2"; rsync -a --delete --exclude '*.pyc' "$H/" "$W/mu
 ln -sfn mupen64plus-core-dento "$W/mupen64plus-core"
 (cd "$W/mupen64plus-pow2/bundle" && python3 gen-rename.py "$W" >/dev/null)
 
+# netplay refuses a player 1 with another build id: the commits of the superproject and the six components, their
+# uncommitted changes and the target (two players need the same binary; arch and dynarec differ between targets)
+NETPLAY_BUILD_ID=$( { git -C "$P" rev-parse HEAD 2>/dev/null || echo nogit; git -C "$P" diff HEAD -- bundle 2>/dev/null;
+    for d in mupen64plus-core-dento mupen64plus-ui-inn mupen64plus-rdp-foir mupen64plus-rsp-armlet mupen64plus-audio-altru mupen64plus-input-suxty; do
+        git -C "$SRC/$d" rev-parse HEAD 2>/dev/null || date +%s%N; git -C "$SRC/$d" diff HEAD 2>/dev/null; done; echo "$target"; } | sha1sum | cut -c1-16)
+NETPLAY_BUILD_ID=${NETPLAY_BUILD_ID_FORCE:-pow2-$target-$NETPLAY_BUILD_ID}
+NETPLAY_MK=(NETPLAY=1 NETPLAY_BUILD_ID="$NETPLAY_BUILD_ID"); echo "netplay build id: $NETPLAY_BUILD_ID"
+
 FOIRLIB=$W/mupen64plus-rdp-foir/projects/unix/$([ $target = x86_64 ] || echo _out_AARCH/)libfoir.a
 MK=("${ARCHMK[@]}" CC="$CC" AR_LTO=gcc-ar APIDIR="$API" OPTFLAGS="-O3 $LTO")
 if [ -z "$RELINK" ]; then
 rm -rf "$W"/*/projects/unix/_obj*
 echo "== core"
 make -C "$W/mupen64plus-core-dento/projects/unix" -j"$JOBS" static "${MK[@]}" $([ $target = x86_64 ] || echo USE_GLES=1 GLES_LIB=) VULKAN=0 OSD=0 \
+    "${NETPLAY_MK[@]}" \
     ZLIB_CFLAGS= ZLIB_LDLIBS="$ZLIB" LIBPNG_CFLAGS="$EXTRA_INC" LIBPNG_LDLIBS="$PNG" SDL_CFLAGS="$SDL_CFLAGS" SDL_LDLIBS=
 echo "== foir";   make -C "$W/mupen64plus-rdp-foir/projects/unix" -j"$JOBS" all BUNDLE=1 "${MK[@]}"
 echo "== altru";  make -C "$W/mupen64plus-audio-altru/projects/unix" -j"$JOBS" all BUNDLE=1 "${MK[@]}" SDL_CFLAGS="$SDL_CFLAGS" SDL_LDLIBS=

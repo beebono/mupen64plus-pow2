@@ -33,8 +33,8 @@ Each component's own README and `docs/` have the details.
 | path | content |
 |---|---|
 | `ext/` | the six components as submodules (`devel` branches) |
-| `docs/` | `core.md` (the core fork's options and changes), `game-coverage.md` (games on the fast graphics path, and those not yet) |
-| `bundle/` | `build-bundle.sh`, `gen-rename.py`, `check-clashes.py`, generated rename headers and export lists (`rename-*.h`, `extra-*.txt`, `core_api.*`), `stdcxx_compat.cpp`, `device/` (on-device session scripts) |
+| `docs/` | `core.md` (the core fork's options and changes), `netplay.md` (netplay: use, determinism, what was tested), `game-coverage.md` (games on the fast graphics path, and those not yet) |
+| `bundle/` | `build-bundle.sh`, `gen-rename.py`, `check-clashes.py`, generated rename headers and export lists (`rename-*.h`, `extra-*.txt`, `core_api.*`), `stdcxx_compat.cpp`, `device/` (on-device session scripts), `netplay/` (netplay test ROM and localhost runner) |
 | `LICENSES/`, `NOTICE` | licence texts and the per-component table |
 
 ## How It Is Linked
@@ -68,6 +68,8 @@ bundle/build-bundle.sh rg35xxsp                # (RG35_TOOLCHAIN overrides ../re
 ```
 
 - On spruce the process must be called `./mupen64plus`: rename (or copy) `mupen64plus-pow2` at deploy time.
+- Netplay ([docs/netplay.md](docs/netplay.md)): `--netplay-host` on player 1 (it runs the relay server),
+  `--netplay-join <host>` on the others; the same binary and ROM on every player.
 - No OSD from the core; the in-game menu is suxty's.
 
 ## Licence
