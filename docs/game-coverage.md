@@ -42,9 +42,9 @@ World Driver Championship and Stunt Racer 64 (Boss Game Studios' ucode, which al
 
 Eikou no Saint Andrews, Morita Shougi 64, Pachinko 365 Nichi and Tetris 64 (SETA's own Fast3D-like ucode) run natively since the sweep, through an adapter onto the Fast3D code: all tasks native. Tetris 64 and Morita Shougi 64 give the fallback's pictures exactly; Saint Andrews and Pachinko 365 Nichi differ in shading by a few levels in their 3D scenes. Those two were short of full speed on an RK3566 handheld with the fallback and are at it, or nearly, now (30 % and 38 % less RSP time).
 
-Star Wars Episode I: Battle for Naboo shares its ucode with Indiana Jones and runs 97 % of its tasks natively (rechecked on its own). Parts of its terrain and particle code still run slowly, so a few frames cost more than on the fallback. Both games use a triangle path that is slightly inexact (texture fractions) because the exact one was slower than the fallback on the handhelds.
+Star Wars Episode I: Battle for Naboo shares its ucode with Indiana Jones and runs all of its tasks natively (rechecked on its own). Parts of its terrain code still run slowly, so a few frames cost more than on the fallback. Both games use a triangle path that is slightly inexact (texture fractions) because the exact one was slower than the fallback on the handhelds.
 
-Indiana Jones and the Infernal Machine is on the fast path in the measured minute (96 % of its tasks). A later scene uses a lighting routine that is not implemented yet, and runs mostly on the fallback.
+Indiana Jones and the Infernal Machine is on the fast path throughout what was measured (all but a handful of tasks in 9000 frames), the later scenes' second lighting routine, particles and sprites included.
 
 ## How It Was Measured
 
