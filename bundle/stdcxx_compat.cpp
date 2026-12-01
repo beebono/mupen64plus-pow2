@@ -9,3 +9,8 @@ namespace std { __attribute__((weak)) void __throw_bad_array_new_length() { thro
 extern "C" double pow_glibc217(double, double);
 __asm__(".symver pow_glibc217,pow@GLIBC_2.17");
 extern "C" double __wrap_pow(double x, double y) { return pow_glibc217(x, y); }
+
+// log likewise (log@GLIBC_2.29 is the default since the same rewrite), pulled in by suxty's PocketSphinx: --wrap=log.
+extern "C" double log_glibc217(double);
+__asm__(".symver log_glibc217,log@GLIBC_2.17");
+extern "C" double __wrap_log(double x) { return log_glibc217(x); }

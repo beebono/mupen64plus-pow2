@@ -95,10 +95,19 @@ LIBS="$W/mupen64plus-core-dento/projects/unix/libmupen64plus.a $FOIRLIB $W/armle
 LD="-L$LIBDIR $ZLIB $PNG -lm -ldl -lpthread"
 if [ -n "$STATIC_LIBGCC_DIR" ]; then
     "$T/bin/rg35-g++" -O2 -fno-lto -c "$H/stdcxx_compat.cpp" -o "$W/stdcxx_compat.o"
-    LD="$W/stdcxx_compat.o -Wl,--wrap=pow -L$STATIC_LIBGCC_DIR $LD"
+    LD="$W/stdcxx_compat.o -Wl,--wrap=pow -Wl,--wrap=log -L$STATIC_LIBGCC_DIR $LD"
 fi
 make -C "$W/mupen64plus-ui-inn/projects/unix" all BUNDLE=1 "${MK[@]}" SDL_CFLAGS="$SDL_CFLAGS" SDL_LDLIBS="$SDL_LDLIBS" BUNDLE_LIBS="$LIBS" BUNDLE_LDLIBS="$LD" ${POW2_SHARED_STDCXX:+BUNDLE_STDCXX=-lstdc++}
 cp "$W/mupen64plus-ui-inn/projects/unix/mupen64plus-pow2" "$O/"
+# the VRU microphone mode's data, next to the binary (suxty also looks in the core's data directory): the English
+# acoustic model from PocketSphinx and the game words' dictionary
+if [ -f "$W/mupen64plus-input-suxty/data/voice/game-en.dict" ]; then
+    rm -rf "$O/voice"; mkdir -p "$O/voice"
+    cp -r "$W/mupen64plus-input-suxty/ext/pocketsphinx/model/en-us/en-us" "$O/voice/en-us"
+    cp "$W/mupen64plus-input-suxty/data/voice/game-en.dict" "$O/voice/"
+    cp "$W/mupen64plus-input-suxty/ext/pocketsphinx/LICENSE" "$O/voice/LICENSE-pocketsphinx"
+    echo "voice: $(du -sh "$O/voice" | cut -f1) in $O/voice"
+fi
 f=$O/mupen64plus-pow2
 echo "$f: $(stat -c %s "$f") bytes; exports: $(${X}nm -D --defined-only "$f" | wc -l)"
 echo "NEEDED: $(${X}readelf -d "$f" | awk '/NEEDED/{print $5}' | tr -d '[]' | tr '\n' ' ')"

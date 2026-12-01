@@ -68,6 +68,8 @@ bundle/build-bundle.sh rg35xxsp                # (RG35_TOOLCHAIN overrides ../re
 ```
 
 - On spruce the process must be called `./mupen64plus`: rename (or copy) `mupen64plus-pow2` at deploy time.
+- `voice/` next to the binary (6.4 MB) is the VRU's speech recognition (Hey You, Pikachu!): deploy it with the binary, or
+  leave it out for the pad list alone.
 - Netplay ([docs/netplay.md](docs/netplay.md)): `--netplay-host` on player 1 (it runs the relay server),
   `--netplay-join <host>` on the others; the same binary and ROM on every player.
 - No OSD from the core; the in-game menu is suxty's.
